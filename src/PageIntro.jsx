@@ -831,7 +831,7 @@ export default function PageIntro({ scrollToContact }) {
 
       {/* Hero Section Container */}
       {/* <section className="relative flex flex-col justify-between min-h-[calc(100vh-5rem)] overflow-hidden"> */}
-      <section className="relative flex flex-col justify-between min-h-[calc(100vh-5rem)] overflow-hidden">
+      <section className="hero-section relative flex flex-col justify-between min-h-[calc(100vh-5rem)] overflow-hidden">
         <div
           className="blob-layer absolute inset-0 pointer-events-none z-0"
           style={{ color: "#EAF2FF" }}
@@ -918,7 +918,7 @@ export default function PageIntro({ scrollToContact }) {
             </p>
           </div>
 
-          <div className="split text-center font-extrabold text-[44px]  tracking-tight xl:text-[95px] md:text-[70px] md:leading-25  lg:leading-30  leading-13 text-midnight">
+          <div className="split text-center font-extrabold text-[clamp(2rem,9.5vw,2.75rem)] tracking-tight xl:text-[95px] md:text-[70px] md:leading-25  lg:leading-30  leading-13 text-midnight">
             <p className="md:-mt-7">Better systems</p>
             <p className="md:-mt-10">& smoother </p>
             <p className="md:-mt-10">daily operations</p>
@@ -934,7 +934,7 @@ export default function PageIntro({ scrollToContact }) {
         </div>
 
         {/* Hero Bottom - Aligns layout across mobile and desktop */}
-        <div className="fade-text places relative z-10 flex flex-row justify-between md:justify-between items-center px-6 md:px-6 pb-12 w-full mt-24 md:mt-0">
+        <div className="fade-text places relative z-10 flex flex-row justify-between md:justify-between items-center px-6 md:px-6 pb-12 w-full mt-10 md:mt-0">
           <div className="flex justify-between md:justify-start items-center w-full md:w-auto md:gap-3">
             <p className="font-semibold border border-current rounded-lg md:rounded-md py-1.5 px-3 md:py-1 md:px-2 text-[13px] md:text-[14px] leading-5">
               3 places
@@ -952,7 +952,7 @@ export default function PageIntro({ scrollToContact }) {
       {/* About Section */}
       <section
         id="about-section"
-        className="about-section relative z-10 flex flex-col md:flex-row px-6 md:px-14 justify-between items-start gap-8 md:gap-65 pt-20 md:pt-40 pb-20"
+        className="about-section relative z-10 flex flex-col md:flex-row px-6 md:px-8 lg:px-14 justify-between items-start gap-8 md:gap-12 lg:gap-28 xl:gap-65 pt-20 md:pt-32 lg:pt-40 pb-20"
       >
         <div className="fade-text shrink-0 flex items-center gap-2">
           {/* Added dot to match mobile design spec */}
@@ -971,7 +971,7 @@ export default function PageIntro({ scrollToContact }) {
             </div>
           </div> */}
           <div className="pb-8 md:pb-10">
-            <div className="about font-bold text-[30px] xs:text-[32px] leading-[1.15] tracking-tighter w-full md:text-[28px] lg:text-[57px] md:w-[690px] md:leading-20">
+            <div className="about font-bold text-[clamp(1.75rem,7.2vw,2.125rem)] leading-[1.15] tracking-tighter w-full md:text-[38px] lg:text-[57px] lg:w-[690px] md:leading-20">
               {/* <div className="about font-bold text-[30px] md:text-[3.8vw] xl:text-[57px] leading-[1.12] xl:leading-20 tracking-tight w-full max-w-full xl:max-w-[690px]"> */}
               <p>Hey, I'm Innocent Joan</p>
               <p className="md:-mt-3">

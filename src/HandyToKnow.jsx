@@ -308,7 +308,7 @@ function HandyToKnow() {
   );
 
   return (
-    <section className="w-full text-neutral-900 py-16 px-6 md:px-12 mt-36 ">
+    <section className="w-full text-neutral-900 py-16 px-6 md:px-12 mt-16 md:mt-24 lg:mt-36">
       <div
         ref={containerRef}
         className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start"
@@ -323,7 +323,7 @@ function HandyToKnow() {
             </div>
 
             {/* Main Title */}
-            <h2 className="text-[55px] sm:text-6xl font-bold tracking-tight text-neutral-950 leading-[1.08] mb-6">
+            <h2 className="text-[clamp(2.25rem,8.5vw,3.4375rem)] font-bold tracking-tight text-neutral-950 leading-[1.08] mb-6">
               Handy to
               <br />
               to know
