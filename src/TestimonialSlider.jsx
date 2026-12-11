@@ -213,7 +213,7 @@ export default function TestimonialSlider() {
   );
 
   return (
-    <div className="overflow-hidden relative min-h-screen w-full flex items-center justify-center p-4 md:p-10 select-none">
+    <div className="overflow-hidden relative w-full flex items-center justify-center px-4 md:px-10 py-14 md:py-20 lg:min-h-screen select-none">
       <style>{`
       .st-mask {
         display: block;
@@ -249,7 +249,7 @@ export default function TestimonialSlider() {
       {/* Main purple card */}
       <div
         ref={containerRef}
-        className="overflow-hidden relative w-full max-w-[1020px] min-h-0 md:min-h-[680px] flex flex-col justify-start rounded-[24px] md:rounded-[36px] bg-[#140018] text-white py-10 px-6 md:py-20 md:px-14"
+        className="overflow-hidden relative w-full max-w-[1020px] min-h-[520px] md:min-h-[680px] flex flex-col justify-start rounded-[24px] md:rounded-[36px] bg-[#140018] text-white py-10 px-6 md:py-20 md:px-14"
       >
         {/* Top navigation row */}
         <div className="flex items-center justify-between md:justify-start gap-10 md:gap-14 mb-12 md:mb-16">
