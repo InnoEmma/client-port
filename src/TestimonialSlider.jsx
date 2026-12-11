@@ -160,7 +160,7 @@ export default function TestimonialSlider() {
       linesRef.current = split.lines;
 
       const tl = gsap.timeline({
-        defaults: { ease: "expo.out" },
+        defaults: { ease: "power3.out" },
         onComplete: () => {
           isAnimating.current = false;
         },
@@ -177,7 +177,7 @@ export default function TestimonialSlider() {
           { yPercent: direction * 115 },
           {
             yPercent: 0,
-            duration: 0.75,
+            duration: 0.7,
             stagger: {
               each: 0.08,
               from: direction > 0 ? "start" : "end",

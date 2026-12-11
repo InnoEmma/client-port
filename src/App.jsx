@@ -60,23 +60,37 @@ function App() {
   // that stays stuck in its "hidden" split-text state.
   useEffect(() => {
     let raf;
+    let debounce;
     const refresh = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => ScrollTrigger.refresh());
     };
 
+    // Chrome on Android fires `resize` every frame while the URL bar collapses —
+    // i.e. during scrolling. A refresh re-measures every trigger and pinned
+    // element, so reacting to those stutters the whole scroll. Only react to a
+    // genuine width change, and let it settle before measuring.
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      clearTimeout(debounce);
+      debounce = setTimeout(refresh, 150);
+    };
+
     const timer = setTimeout(refresh, 500);
-    window.addEventListener("resize", refresh);
-    window.addEventListener("orientationchange", refresh);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
     if (document.fonts?.ready) {
       document.fonts.ready.then(refresh).catch(() => {});
     }
 
     return () => {
       clearTimeout(timer);
+      clearTimeout(debounce);
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", refresh);
-      window.removeEventListener("orientationchange", refresh);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
     };
   }, []);
 
@@ -87,7 +101,10 @@ function App() {
       options={
         REDUCED_MOTION
           ? { autoRaf: false, smoothWheel: false }
-          : { autoRaf: false, lerp: 0.085, wheelMultiplier: 1 }
+          : // Time-based, deliberately NOT `lerp`. lerp converges a fixed
+            // fraction per frame, so a 120Hz phone smooths twice as fast as a
+            // 60Hz laptop — same setting, different feel per device.
+            { autoRaf: false, duration: 1.25, wheelMultiplier: 1 }
       }
     >
       {" "}

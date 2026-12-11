@@ -630,9 +630,9 @@ export default function PageIntro({ scrollToContact }) {
             el && el.getBoundingClientRect().top > window.innerHeight * 0.85;
           return gsap.from(self.lines, {
             yPercent: 200,
-            duration: 0.8,
-            stagger: 0.09,
-            ease: "expo.out",
+            duration: 0.85,
+            stagger: 0.12,
+            ease: "power3.out",
             ...(belowFold
               ? {
                   scrollTrigger: {
@@ -748,9 +748,9 @@ export default function PageIntro({ scrollToContact }) {
               el.getBoundingClientRect().top > window.innerHeight * 0.9;
             return gsap.from(self.lines, {
               yPercent: 120,
-              duration: 1.1,
-              stagger: 0.07,
-              ease: "expo.out",
+              duration: 1,
+              stagger: 0.1,
+              ease: "power3.out",
               ...(belowFold
                 ? {
                     scrollTrigger: {

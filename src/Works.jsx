@@ -224,22 +224,22 @@ function Works() {
 
       // 1. "Selected Works" title animates first
       headerTl.from(".works-title", {
-        y: 30,
+        y: 36,
         opacity: 0,
-        duration: 0.9,
-        ease: "expo.out",
+        duration: 0.85,
+        ease: "power3.out",
       });
 
       // 2. Subtitle / paragraph animates separately right after
       headerTl.from(
         ".works-desc",
         {
-          y: 24,
+          y: 30,
           opacity: 0,
-          duration: 0.9,
-          ease: "expo.out",
+          duration: 0.85,
+          ease: "power3.out",
         },
-        "-=0.55", // Slight overlap so it feels natural, not disjointed
+        "-=0.5", // Slight overlap so it feels natural, not disjointed
       );
 
       // 3. Individual cards animate up as you scroll down to them
@@ -255,10 +255,10 @@ function Works() {
                 },
               }
             : {}),
-          y: 44,
+          y: 56,
           opacity: 0,
-          duration: 1.15,
-          ease: "expo.out",
+          duration: 1,
+          ease: "power3.out",
         });
       });
     },
