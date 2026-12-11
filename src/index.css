@@ -74,3 +74,24 @@ html {
     min-height: calc(100svh - 5rem);
   }
 }
+
+/* In a narrow-but-tall viewport (a phone using Chrome's "Desktop site", or a
+   portrait tablet) 100vh is ~2000px, so the hero became a screen-and-a-half of
+   empty colour. Cap it below the desktop breakpoint. */
+@media (max-width: 1023px) {
+  .hero-section {
+    min-height: min(calc(100svh - 5rem), 720px);
+  }
+}
+
+/* On viewports with no scroll room the hero block settles in its dark state
+   (see the hasScrollRoom guard in PageIntro). These two pieces are styled for
+   the light card, so flip them to stay readable on dark. */
+.is-dark-hero .logo img {
+  filter: brightness(0) invert(1);
+}
+
+.is-dark-hero .icon,
+.is-dark-hero .icon a {
+  color: #e1ebfc;
+}

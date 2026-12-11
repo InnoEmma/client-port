@@ -620,16 +620,27 @@ export default function PageIntro({ scrollToContact }) {
         autoSplit: true,
         linesClass: "split-line",
         onSplit(self) {
+          // Already on screen at mount (tall viewport / phone in Desktop-site
+          // mode)? Then a scroll trigger never fires and the lines stay hidden
+          // inside their masks — the "invisible hero headline" bug. Reveal
+          // immediately instead of waiting for a scroll that never comes.
+          const el = self.elements?.[0] ?? containerRef.current;
+          const belowFold =
+            el && el.getBoundingClientRect().top > window.innerHeight * 0.85;
           return gsap.from(self.lines, {
             yPercent: 200,
             duration: 0.65,
             stagger: 0.15,
             ease: "power3.out",
-            scrollTrigger: {
-              trigger: ".split",
-              once: false,
-              start: "top 85%",
-            },
+            ...(belowFold
+              ? {
+                  scrollTrigger: {
+                    trigger: ".split",
+                    once: true,
+                    start: "top 85%",
+                  },
+                }
+              : {}),
           });
         },
       });
@@ -646,6 +657,32 @@ export default function PageIntro({ scrollToContact }) {
         },
         (ctx) => {
           const { isMobile } = ctx.conditions;
+
+          // On a viewport tall enough that the hero + about block fits on one
+          // screen (a phone in Chrome's "Desktop site" mode is 980 x ~2178),
+          // the percentage start below resolves to a NEGATIVE scroll position.
+          // The tweens then apply their END state at load: dark background —
+          // but the headline keeps `text-midnight`, so it becomes dark-on-dark
+          // and vanishes. Where there is no scroll room there's no colour story
+          // to tell, so pin the block to its light "start" state instead.
+          const header = containerRef.current;
+          const ratio = isMobile ? 0.6 : 0.475;
+          const hasScrollRoom = header.offsetHeight * ratio > window.innerHeight;
+          // Lets CSS re-tint the pieces that only make sense on the light card
+          // (logo mark, desktop nav links) when we settle into the dark state.
+          header.classList.toggle("is-dark-hero", !hasScrollRoom);
+
+          if (!hasScrollRoom) {
+            // No scroll room means no colour story to play, and the tween would
+            // otherwise fire its end state at load anyway. Settle the block in
+            // that end state explicitly — dark card, light text — instead of
+            // leaving dark-on-dark text. The headline carries `fade-text` so it
+            // lightens with everything else (see the .split element).
+            gsap.set(header, { backgroundColor: COLOR_END });
+            gsap.set(".blob-layer", { color: COLOR_END });
+            gsap.set(".fade-text", { color: TEXT_END });
+            return;
+          }
 
           const scrollTriggerConfig = {
             trigger: containerRef.current,
@@ -703,16 +740,25 @@ export default function PageIntro({ scrollToContact }) {
           linesClass: "split-lines",
           autoSplit: true,
           onSplit(self) {
+            // Same guard as the hero: on a tall viewport the whole about block
+            // is on screen at mount, so a scroll trigger would never fire and
+            // the section would render as an empty white band.
+            const belowFold =
+              el.getBoundingClientRect().top > window.innerHeight * 0.9;
             return gsap.from(self.lines, {
               yPercent: 120,
               duration: 1,
               stagger: 0.1,
               ease: "expo.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 90%",
-                toggleActions: "play none none reverse",
-              },
+              ...(belowFold
+                ? {
+                    scrollTrigger: {
+                      trigger: el,
+                      start: "top 90%",
+                      toggleActions: "play none none reverse",
+                    },
+                  }
+                : {}),
             });
           },
         });
@@ -918,7 +964,7 @@ export default function PageIntro({ scrollToContact }) {
             </p>
           </div>
 
-          <div className="split text-center font-extrabold text-[clamp(2rem,9.5vw,2.75rem)] tracking-tight xl:text-[95px] md:text-[70px] md:leading-25  lg:leading-30  leading-13 text-midnight">
+          <div className="split fade-text text-center font-extrabold text-[clamp(2rem,9.5vw,2.75rem)] tracking-tight xl:text-[95px] md:text-[70px] md:leading-25  lg:leading-30  leading-13 text-midnight">
             <p className="md:-mt-7">Better systems</p>
             <p className="md:-mt-10">& smoother </p>
             <p className="md:-mt-10">daily operations</p>

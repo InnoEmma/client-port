@@ -190,14 +190,26 @@ function Works() {
 
   useGSAP(
     () => {
-      // Timeline for the heading and paragraph sequenced separately
-      const headerTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".works-header",
-          start: "top 85%",
-          toggleActions: "play none none reverse",
-        },
-      });
+      // A scroll trigger whose start is already behind the viewport at mount
+      // never fires `onEnter`, so `toggleActions` leaves the content in its
+      // hidden `from` state forever. That happens on tall viewports — notably a
+      // phone in Chrome's "Desktop site" mode. Only bind the trigger when the
+      // element is genuinely below the fold; otherwise reveal it now.
+      const belowFold = (el) =>
+        el && el.getBoundingClientRect().top > window.innerHeight * 0.85;
+
+      const headerEl = container.current?.querySelector(".works-header");
+      const headerTl = gsap.timeline(
+        belowFold(headerEl)
+          ? {
+              scrollTrigger: {
+                trigger: ".works-header",
+                start: "top 85%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          : {},
+      );
 
       // 1. "Selected Works" title animates first
       headerTl.from(".works-title", {
@@ -223,11 +235,15 @@ function Works() {
       const cards = gsap.utils.toArray(".work-card");
       cards.forEach((card) => {
         gsap.from(card, {
-          scrollTrigger: {
-            trigger: card,
-            start: "top 88%",
-            toggleActions: "play none none reverse",
-          },
+          ...(belowFold(card)
+            ? {
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 88%",
+                  toggleActions: "play none none reverse",
+                },
+              }
+            : {}),
           y: 60,
           opacity: 0,
           duration: 1,
