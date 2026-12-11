@@ -487,7 +487,11 @@
 // BEFORE GEMINI
 
 import logo_2 from "../extra/logo2.webp";
-import { scrollDuration, scrollEasing } from "./lib/motion";
+import {
+  prefersReducedMotion,
+  scrollDuration,
+  scrollEasing,
+} from "./lib/motion";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -525,37 +529,46 @@ export default function PageIntro({ scrollToContact }) {
 
   useGSAP(
     () => {
-      // 1. Organic floating animation for each blob finger
-      gsap.to(".bf1", {
-        y: -60,
-        x: 35,
-        rotation: 6,
-        duration: 3,
-        ease: "power1.inOut",
-        repeat: -1,
-        yoyo: true,
-        transformOrigin: "bottom center",
-      });
-      gsap.to(".bf2", {
-        y: 50,
-        x: -35,
-        rotation: -7,
-        duration: 4,
-        ease: "power1.inOut",
-        repeat: -1,
-        yoyo: true,
-        transformOrigin: "bottom center",
-      });
-      gsap.to(".bf3", {
-        y: -45,
-        x: 40,
-        rotation: 4,
-        duration: 3,
-        ease: "power1.inOut",
-        repeat: -1,
-        yoyo: true,
-        transformOrigin: "bottom center",
-      });
+      // 1. Organic floating animation for each blob finger.
+      // These are infinite loops, which matters twice:
+      //  - they must stop when the hero scrolls away, or they repaint this
+      //    full-width SVG every frame while you scroll the rest of the page
+      //    (the main source of "choppy" scrolling);
+      //  - they must not exist under prefers-reduced-motion, because the global
+      //    timeline runs at 1000x there and would spin them into a CPU fire.
+      const blobTweens = [];
+
+      if (!prefersReducedMotion()) {
+        const blobs = [
+          [".bf1", { y: -60, x: 35, rotation: 6, duration: 3 }],
+          [".bf2", { y: 50, x: -35, rotation: -7, duration: 4 }],
+          [".bf3", { y: -45, x: 40, rotation: 4, duration: 3 }],
+        ];
+
+        blobs.forEach(([selector, vars]) => {
+          blobTweens.push(
+            gsap.to(selector, {
+              ...vars,
+              ease: "power1.inOut",
+              repeat: -1,
+              yoyo: true,
+              transformOrigin: "bottom center",
+              paused: true,
+            }),
+          );
+        });
+      }
+
+      const blobObserver = new IntersectionObserver(
+        ([entry]) => {
+          blobTweens.forEach((tween) =>
+            entry.isIntersecting ? tween.play() : tween.pause(),
+          );
+        },
+        { rootMargin: "15%" },
+      );
+
+      if (containerRef.current) blobObserver.observe(containerRef.current);
 
       // 2. Entrance animations
       // const tl = gsap.timeline();
@@ -766,6 +779,8 @@ export default function PageIntro({ scrollToContact }) {
       });
 
       return () => {
+        blobObserver.disconnect();
+        blobTweens.forEach((tween) => tween.kill());
         mm.revert();
         splitHero.revert();
         aboutSplits.forEach((s) => s.revert());

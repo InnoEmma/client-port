@@ -1,4 +1,5 @@
 // Importing your local SVG assets (these import as URL strings)
+import { useEffect, useRef } from "react";
 import Asana from "../extra/Asana.svg";
 import ClickUp from "../extra/ClickUp.svg";
 import Chatgpt from "../extra/ChatGPT.svg";
@@ -20,6 +21,27 @@ const BRAND_LOGOS = [
 export default function Gemi({ speed = "48s", bgColor = "#0a030f" }) {
   // Two identical halves — the track translates exactly -50% for a seamless loop.
   const track = [...BRAND_LOGOS, ...BRAND_LOGOS];
+  const trackRef = useRef(null);
+
+  // This is an infinite CSS animation across a ~2600px track. Pause it whenever
+  // it leaves the viewport so it isn't compositing off-screen while the visitor
+  // is scrolling somewhere else.
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        el.style.animationPlayState = entry.isIntersecting
+          ? "running"
+          : "paused";
+      },
+      { rootMargin: "120px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -66,6 +88,7 @@ export default function Gemi({ speed = "48s", bgColor = "#0a030f" }) {
         }}
       >
         <div
+          ref={trackRef}
           className="gemi-track flex w-max"
           style={{ "--gemi-speed": speed }}
         >

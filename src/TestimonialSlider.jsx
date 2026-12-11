@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import prox from "../extra/prox.jpg";
 import mop from "../extra/mop.png";
 import noface from "../extra/noface.jpg";
+import { prefersReducedMotion } from "./lib/motion";
 
 gsap.registerPlugin(useGSAP, SplitText);
 
@@ -118,13 +119,29 @@ export default function TestimonialSlider() {
   );
 
   useGSAP(() => {
-    if (!shapeRef.current) return;
-    gsap.to(shapeRef.current, {
+    if (!shapeRef.current || prefersReducedMotion()) return;
+
+    // A 70-second infinite drift across four large images. Left as-is it starts
+    // at page load and keeps compositing while the visitor is nowhere near this
+    // section, so drive it only while it's actually on screen.
+    const tween = gsap.to(shapeRef.current, {
       xPercent: -25,
       duration: 70,
       ease: "none",
       repeat: -1,
+      paused: true,
     });
+
+    const observer = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? tween.play() : tween.pause()),
+      { rootMargin: "10%" },
+    );
+    observer.observe(shapeRef.current);
+
+    return () => {
+      observer.disconnect();
+      tween.kill();
+    };
   }, []);
 
   const handleNext = useCallback(() => requestChange(1), [requestChange]);
