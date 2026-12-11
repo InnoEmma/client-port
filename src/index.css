@@ -4,16 +4,18 @@
 
 @font-face {
   font-family: "Satoshi";
-  src:
-    url("./assets/fonts/Satoshi-Variable.woff2") format("woff2-variations"),
-    url("./assets/fonts/Satoshi-Variable.woff") format("woff-variations");
+  /* Served from /public so index.html can preload it. A Vite-hashed asset URL
+     isn't known at HTML-parse time, so the browser only discovered the font
+     after CSS was parsed — which is what made the swap visible on a cold load. */
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2-variations");
   font-weight: 300 900; /* This tells the browser the range of weights available */
   font-style: normal;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: "Satoshi", sans-serif;
+  --font-sans:
+    "Satoshi", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --color-custom-blue: #dbe8fb;
   --color-midnight: oklch(0.138 0.066 322);
   --color-plum-gray: oklch(0.493 0.036 299.7);

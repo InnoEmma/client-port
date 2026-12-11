@@ -3,6 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Start the brand font immediately. Without this the browser only finds it
+         after parsing CSS, so the first paint uses the fallback font and the
+         hero headline visibly swaps. `crossorigin` is required for font preloads
+         even same-origin (fonts are fetched in CORS mode). -->
+    <link
+      rel="preload"
+      href="/fonts/Satoshi-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Innocent Joan — Business Operations Manager & Executive Right Hand</title>
