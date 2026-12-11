@@ -28,6 +28,34 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 const REDUCED_MOTION = prefersReducedMotion();
 if (REDUCED_MOTION) gsap.globalTimeline.timeScale(1000);
 
+// --- Lenis feel ---------------------------------------------------------
+// Time-based `duration` rather than `lerp`: lerp converges a fixed fraction per
+// frame, so one value feels twice as fast on a 120Hz phone as on a 60Hz laptop.
+const IS_TOUCH_PRIMARY =
+  typeof window !== "undefined" &&
+  window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
+const SCROLL_OPTIONS = REDUCED_MOTION
+  ? { autoRaf: false, smoothWheel: false }
+  : IS_TOUCH_PRIMARY
+    ? {
+        // By default Lenis leaves touch alone, so a phone scrolls natively and
+        // never gets the effect at all. syncTouch hands momentum to Lenis.
+        autoRaf: false,
+        syncTouch: true,
+        syncTouchLerp: 0.09,
+        touchInertiaMultiplier: 25,
+        duration: 1.2,
+      }
+    : {
+        autoRaf: false,
+        smoothWheel: true,
+        duration: 1.4,
+        wheelMultiplier: 1,
+        // quick departure, long settle — the classic Lenis glide
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      };
+
 function App() {
   const lenis = useLenis();
   const scrollToContact = () => {
@@ -95,18 +123,7 @@ function App() {
   }, []);
 
   return (
-    <ReactLenis
-      root
-      ref={lenisRef}
-      options={
-        REDUCED_MOTION
-          ? { autoRaf: false, smoothWheel: false }
-          : // Time-based, deliberately NOT `lerp`. lerp converges a fixed
-            // fraction per frame, so a 120Hz phone smooths twice as fast as a
-            // 60Hz laptop — same setting, different feel per device.
-            { autoRaf: false, duration: 1.25, wheelMultiplier: 1 }
-      }
-    >
+    <ReactLenis root ref={lenisRef} options={SCROLL_OPTIONS}>
       {" "}
       {/*duration: 1.3  */}
       <PageIntro scrollToContact={scrollToContact}  />
