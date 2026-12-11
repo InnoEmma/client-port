@@ -22,3 +22,55 @@
   --color-mori-text: oklab(0.707666 0.0148566 -0.0225388);
   --color-footer-grey: oklab(0.926979 -0.00618547 -0.0287014);
 }
+
+/* ---------------------------------------------------------------
+   Responsive safety net (mobile + narrow/desktop-mode viewports)
+   Desktop (>=1024px) is left exactly as it was.
+   --------------------------------------------------------------- */
+
+/* mobile browsers must not inflate text when the layout viewport widens
+   (this is what makes Chrome's "Desktop site" mode look so tiny/inflated) */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* media must never escape its container — the single biggest source of
+   sideways scrolling on a phone. In `@layer base` so intentional `max-w-*`
+   utilities still win. */
+@layer base {
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* `clip` (not `hidden`) keeps position: sticky/fixed + ScrollTrigger pinning
+     working while still killing any accidental horizontal scroll */
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The hero uses `svh` (small viewport height) where available so a collapsing
+   mobile URL bar can't push its bottom row off-screen. `100vh` below it is the
+   fallback for older engines and is identical on desktop. */
+@supports (height: 100svh) {
+  .hero-section {
+    min-height: calc(100svh - 5rem);
+  }
+}

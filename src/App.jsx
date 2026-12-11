@@ -17,6 +17,11 @@ import { useLenis } from "lenis/react";
 // Register GSAP ScrollTrigger once at module scope
 gsap.registerPlugin(ScrollTrigger);
 
+// Mobile browsers shrink/grow the viewport when the URL bar collapses. Without
+// this, ScrollTrigger re-measures mid-scroll and every pinned/scrubbed section
+// jumps or collapses its spacing.
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 function App() {
   const lenis = useLenis();
   const scrollToContact = () => {
@@ -41,6 +46,32 @@ function App() {
 
     return () => {
       gsap.ticker.remove(update);
+    };
+  }, []);
+
+  // Re-measure ScrollTrigger once fonts/images settle and whenever the viewport
+  // changes shape. Without this, anything that grows after mount keeps stale
+  // start/end values — which is what produces the giant empty gaps and a hero
+  // that stays stuck in its "hidden" split-text state.
+  useEffect(() => {
+    let raf;
+    const refresh = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+
+    const timer = setTimeout(refresh, 500);
+    window.addEventListener("resize", refresh);
+    window.addEventListener("orientationchange", refresh);
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(refresh).catch(() => {});
+    }
+
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", refresh);
+      window.removeEventListener("orientationchange", refresh);
     };
   }, []);
 
