@@ -278,9 +278,9 @@ function Works() {
         </div>
 
         {/* Asymmetrical Staggered Grid */}
-        <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-16 md:gap-y-28 items-start">
+        <div className="mt-16 md:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-16 lg:gap-y-28 items-start">
           {/* Card 1: Left - Narrower & Taller */}
-          <article className="work-card md:col-span-5 md:mt-20 group cursor-pointer">
+          <article className="work-card lg:col-span-5 lg:mt-20 group cursor-pointer">
             <div className="w-full aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 shadow-sm">
               <img
                 src={me}
@@ -302,7 +302,7 @@ function Works() {
           </article>
 
           {/* Card 2: Right - Wider */}
-          <article className="work-card md:col-span-7 group cursor-pointer">
+          <article className="work-card lg:col-span-7 group cursor-pointer">
             <div className="relative w-full aspect-video overflow-hidden rounded-2xl bg-neutral-900 shadow-sm">
               <LoopingVideo
                 src={Click}
@@ -329,7 +329,7 @@ function Works() {
           </article>
 
           {/* Card 3: Left - Wider */}
-          <article className="work-card md:col-span-7 group cursor-pointer">
+          <article className="work-card lg:col-span-7 group cursor-pointer">
             <div className="w-full aspect-video overflow-hidden rounded-2xl bg-neutral-900 shadow-sm">
               <LoopingVideo
                 src={asa}
@@ -351,7 +351,7 @@ function Works() {
           </article>
 
           {/* Card 4: Right - Narrower */}
-          <article className="work-card md:col-span-5 lg:-mt-74 group cursor-pointer">
+          <article className="work-card lg:col-span-5 lg:-mt-74 group cursor-pointer">
             <div className="w-full aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 shadow-sm">
               <img
                 src={cert}
