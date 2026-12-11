@@ -249,7 +249,7 @@ export default function TestimonialSlider() {
       {/* Main purple card */}
       <div
         ref={containerRef}
-        className="overflow-hidden relative w-full max-w-[1020px] min-h-[600px] md:min-h-[680px] flex flex-col justify-start rounded-[36px] bg-[#140018] text-white py-16 px-8 md:py-20 md:px-14"
+        className="overflow-hidden relative w-full max-w-[1020px] min-h-0 md:min-h-[680px] flex flex-col justify-start rounded-[24px] md:rounded-[36px] bg-[#140018] text-white py-10 px-6 md:py-20 md:px-14"
       >
         {/* Top navigation row */}
         <div className="flex items-center justify-between md:justify-start gap-10 md:gap-14 mb-12 md:mb-16">
@@ -292,7 +292,7 @@ export default function TestimonialSlider() {
             <p
               key={currentIndex}
               ref={quoteRef}
-              className="text-[25px] sm:text-[28px] md:text-[34px] leading-[1.3] font-semibold text-neutral-100 tracking-[-0.03em] whitespace-pre-line max-w-[760px]"
+              className="text-[clamp(1.125rem,5vw,1.5rem)] sm:text-[28px] md:text-[34px] leading-[1.3] font-semibold text-neutral-100 tracking-[-0.03em] whitespace-pre-line max-w-[760px]"
               style={{ visibility: fontsReady ? "visible" : "hidden" }}
             >
               {current.quote}

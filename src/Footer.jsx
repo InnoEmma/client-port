@@ -534,7 +534,7 @@ function Footer() {
           </div>
         </div>
 
-        <div className="w-full pb-3 sm:pb-4 flex justify-between items-center text-[clamp(1.5rem,calc(11.8vw_-_13px),157px)] font-extrabold uppercase leading-none tracking-tighter text-ice-blue">
+        <div className="w-full pb-3 sm:pb-4 flex justify-between items-center text-[clamp(1.25rem,9.2vw,157px)] md:text-[clamp(1.5rem,calc(11.8vw_-_13px),157px)] font-extrabold uppercase leading-none tracking-tighter text-ice-blue whitespace-nowrap overflow-hidden">
           {"Innocent joan".split("").map((char, index) => (
             <span key={index}>{char === " " ? "\u00A0" : char}</span>
           ))}

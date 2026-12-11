@@ -335,7 +335,7 @@ function Works() {
           </article>
 
           {/* Card 4: Right - Narrower */}
-          <article className="work-card md:col-span-5 md:-mt-74 group cursor-pointer">
+          <article className="work-card md:col-span-5 lg:-mt-74 group cursor-pointer">
             <div className="w-full aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 shadow-sm">
               <img
                 src={cert}
