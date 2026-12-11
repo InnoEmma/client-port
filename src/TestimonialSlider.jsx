@@ -177,7 +177,7 @@ export default function TestimonialSlider() {
           { yPercent: direction * 115 },
           {
             yPercent: 0,
-            duration: 0.65,
+            duration: 0.75,
             stagger: {
               each: 0.08,
               from: direction > 0 ? "start" : "end",

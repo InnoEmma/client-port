@@ -298,6 +298,8 @@ function HandyToKnow() {
             start: "top 27%",
             end: "bottom 54%",
             pin: true,
+            // start the pin slightly early so it doesn't snap as it engages
+            anticipatePin: 1,
           },
         });
       });

@@ -1,4 +1,4 @@
-// import logo_2 from "../extra/logo2.png";
+// import logo_2 from "../extra/logo2.webp";
 // import { useGSAP } from "@gsap/react";
 // import gsap from "gsap";
 // import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -486,7 +486,8 @@
 
 // BEFORE GEMINI
 
-import logo_2 from "../extra/logo2.png";
+import logo_2 from "../extra/logo2.webp";
+import { scrollDuration, scrollEasing } from "./lib/motion";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -629,9 +630,9 @@ export default function PageIntro({ scrollToContact }) {
             el && el.getBoundingClientRect().top > window.innerHeight * 0.85;
           return gsap.from(self.lines, {
             yPercent: 200,
-            duration: 0.65,
-            stagger: 0.15,
-            ease: "power3.out",
+            duration: 0.8,
+            stagger: 0.09,
+            ease: "expo.out",
             ...(belowFold
               ? {
                   scrollTrigger: {
@@ -747,8 +748,8 @@ export default function PageIntro({ scrollToContact }) {
               el.getBoundingClientRect().top > window.innerHeight * 0.9;
             return gsap.from(self.lines, {
               yPercent: 120,
-              duration: 1,
-              stagger: 0.1,
+              duration: 1.1,
+              stagger: 0.07,
               ease: "expo.out",
               ...(belowFold
                 ? {
@@ -777,25 +778,22 @@ export default function PageIntro({ scrollToContact }) {
 
   const scrollToAbout = () => {
     lenis?.scrollTo("#about-section", {
-      duration: 1.2,
-      easing: (t) =>
-        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+      duration: scrollDuration(),
+      easing: scrollEasing,
     });
   };
 
   const scrollToWork = () => {
     lenis?.scrollTo("#selected-exp", {
-      duration: 1.2,
-      easing: (t) =>
-        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+      duration: scrollDuration(),
+      easing: scrollEasing,
     });
   };
 
   const scrollToServices = () => {
     lenis?.scrollTo("#services", {
-      duration: 1.2,
-      easing: (t) =>
-        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+      duration: scrollDuration(),
+      easing: scrollEasing,
     });
   };
 
@@ -822,33 +820,37 @@ export default function PageIntro({ scrollToContact }) {
             </p>
           </div>
           <div className="icon hidden md:flex items-center gap-5 lg:gap-7 font-medium text-[15px] lg:text-[17px]">
-            <a
+            <button
+              type="button"
               onClick={scrollToAbout}
-              className="hover:opacity-70 transition-opacity cursor-pointer"
+              className="bg-transparent p-0 text-inherit hover:opacity-70 transition-opacity cursor-pointer"
             >
               About Me
-            </a>
-            <a
+            </button>
+            <button
+              type="button"
               onClick={scrollToWork}
-              className="hover:opacity-70 transition-opacity cursor-pointer"
+              className="bg-transparent p-0 text-inherit hover:opacity-70 transition-opacity cursor-pointer"
             >
               Work
-            </a>
-            <a
+            </button>
+            <button
+              type="button"
               onClick={scrollToServices}
-              className="hover:opacity-70 transition-opacity cursor-pointer"
+              className="bg-transparent p-0 text-inherit hover:opacity-70 transition-opacity cursor-pointer"
             >
               Service
-            </a>
+            </button>
             <Magnetic strength={15} textStrength={15}>
-              <a
+              <button
+                type="button"
                 onClick={scrollToContact}
                 className="inline-block text-white bg-[#140018] py-3.5 px-6.5 lg:px-6 rounded-xl text-[19px] leading-4.5 whitespace-nowrap hover:bg-[#140018]/85 transition-colors cursor-pointer select-none"
               >
                 <span className="inline-block pointer-events-none">
                   To collaborate
                 </span>
-              </a>
+              </button>
             </Magnetic>
           </div>
           {/* Mobile Direct CTA matching original design over Hamburger */}
@@ -964,11 +966,11 @@ export default function PageIntro({ scrollToContact }) {
             </p>
           </div>
 
-          <div className="split fade-text text-center font-extrabold text-[clamp(2rem,9.5vw,2.75rem)] tracking-tight xl:text-[95px] md:text-[70px] md:leading-25  lg:leading-30  leading-13 text-midnight">
-            <p className="md:-mt-7">Better systems</p>
-            <p className="md:-mt-10">& smoother </p>
-            <p className="md:-mt-10">daily operations</p>
-          </div>
+          <h1 className="split fade-text text-center font-extrabold text-[clamp(2rem,9.5vw,2.75rem)] tracking-tight xl:text-[95px] md:text-[70px] md:leading-25  lg:leading-30  leading-13 text-midnight m-0">
+            <span className="block md:-mt-7">Better systems</span>
+            <span className="block md:-mt-10">& smoother </span>
+            <span className="block md:-mt-10">daily operations</span>
+          </h1>
           <div className="px-5 w-full">
             {/* <p className="para text-center text-plum-gray text-[16px] leading-[22px] md:text-[20px] md:leading-7 font-medium md:mx-82.5 mx-auto max-w-full md:max-w-[700px] mt-6 md:mt-8"> */}
             <p className="para text-center text-plum-gray text-[clamp(1rem,1.4vw,1.25rem)] leading-relaxed font-medium mx-auto max-w-xl lg:max-w-2xl mt-6 md:mt-8">
@@ -1058,7 +1060,7 @@ export default function PageIntro({ scrollToContact }) {
 
 // AFTER GEMIMI
 
-// import logo_2 from "../extra/logo2.png";
+// import logo_2 from "../extra/logo2.webp";
 // import { useGSAP } from "@gsap/react";
 // import gsap from "gsap";
 // import { ScrollTrigger } from "gsap/ScrollTrigger";

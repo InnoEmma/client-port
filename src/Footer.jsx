@@ -367,6 +367,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion } from "./lib/motion";
 
 function Footer() {
   const [lagosTime, setLagosTime] = useState("");
@@ -411,7 +412,10 @@ function Footer() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
   };
 
   const handleMouseEnter = () => {

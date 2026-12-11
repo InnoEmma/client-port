@@ -134,15 +134,17 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-import asa from "../extra/asa-compressed.mp4";
-import Click from "../extra/Click-compressed.mp4";
+import asa from "../extra/asa-720.mp4";
+import Click from "../extra/click-720.mp4";
+import posterAsa from "../extra/poster-asa.jpg";
+import posterClick from "../extra/poster-click.jpg";
 // import radom from "../extra/radom.jfif";
-import me from "../extra/me.jfif";
-import cert from "../extra/cert.png";
+import me from "../extra/me.webp";
+import cert from "../extra/cert.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function LoopingVideo({ speed = 1.5, src, className = "" }) {
+function LoopingVideo({ speed = 1.5, src, poster, className = "" }) {
   const videoRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -154,20 +156,26 @@ function LoopingVideo({ speed = 1.5, src, className = "" }) {
   }, [speed, isVisible]);
 
   useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          // attach the source once, then keep it cached
           setIsVisible(true);
-          observer.disconnect();
+          // resume if it was paused while off-screen
+          el.play?.().catch(() => {});
+        } else if (!el.paused) {
+          // stop decoding when scrolled away — these clips are long loops and
+          // keep burning CPU/battery if left running
+          el.pause();
         }
       },
       { rootMargin: "300px" },
     );
 
-    if (videoRef.current) {
-      observer.observe(videoRef.current);
-    }
-
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
@@ -176,11 +184,14 @@ function LoopingVideo({ speed = 1.5, src, className = "" }) {
       ref={videoRef}
       className={`w-full h-full object-contain rounded-2xl ${className}`}
       src={isVisible ? src : undefined}
+      poster={poster}
       preload="none"
       autoPlay
       loop
       muted
       playsInline
+      aria-hidden="true"
+      tabIndex={-1}
     />
   );
 }
@@ -213,22 +224,22 @@ function Works() {
 
       // 1. "Selected Works" title animates first
       headerTl.from(".works-title", {
-        y: 40,
+        y: 30,
         opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
+        duration: 0.9,
+        ease: "expo.out",
       });
 
       // 2. Subtitle / paragraph animates separately right after
       headerTl.from(
         ".works-desc",
         {
-          y: 35,
+          y: 24,
           opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
+          duration: 0.9,
+          ease: "expo.out",
         },
-        "-=0.5", // Slight overlap so it feels natural, not disjointed
+        "-=0.55", // Slight overlap so it feels natural, not disjointed
       );
 
       // 3. Individual cards animate up as you scroll down to them
@@ -244,10 +255,10 @@ function Works() {
                 },
               }
             : {}),
-          y: 60,
+          y: 44,
           opacity: 0,
-          duration: 1,
-          ease: "power3.out",
+          duration: 1.15,
+          ease: "expo.out",
         });
       });
     },
@@ -306,6 +317,7 @@ function Works() {
             <div className="relative w-full aspect-video overflow-hidden rounded-2xl bg-neutral-900 shadow-sm">
               <LoopingVideo
                 src={Click}
+                poster={posterClick}
                 speed={1.2}
                 className="transition-transform duration-500 group-hover:scale-105"
               />
@@ -333,6 +345,7 @@ function Works() {
             <div className="w-full aspect-video overflow-hidden rounded-2xl bg-neutral-900 shadow-sm">
               <LoopingVideo
                 src={asa}
+                poster={posterAsa}
                 speed={1.7}
                 className="transition-transform duration-500 group-hover:scale-105"
               />

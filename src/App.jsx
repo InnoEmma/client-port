@@ -13,6 +13,7 @@ import Works from "./Works";
 // import BrandMarquee from "./BrandMarquee";
 
 import { useLenis } from "lenis/react";
+import { prefersReducedMotion, scrollDuration, scrollEasing } from "./lib/motion";
 
 // Register GSAP ScrollTrigger once at module scope
 gsap.registerPlugin(ScrollTrigger);
@@ -22,13 +23,17 @@ gsap.registerPlugin(ScrollTrigger);
 // jumps or collapses its spacing.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+// CSS can't reach GSAP, so honour `prefers-reduced-motion` here too: run the
+// global timeline at 1000x so reveals resolve immediately instead of sliding.
+const REDUCED_MOTION = prefersReducedMotion();
+if (REDUCED_MOTION) gsap.globalTimeline.timeScale(1000);
+
 function App() {
   const lenis = useLenis();
   const scrollToContact = () => {
     lenis?.scrollTo("#contact", {
-      duration: 1.2,
-      easing: (t) =>
-        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+      duration: scrollDuration(),
+      easing: scrollEasing,
     });
   };
 
@@ -76,7 +81,15 @@ function App() {
   }, []);
 
   return (
-    <ReactLenis root ref={lenisRef} options={{ autoRaf: false, duration: 1.4 }}>
+    <ReactLenis
+      root
+      ref={lenisRef}
+      options={
+        REDUCED_MOTION
+          ? { autoRaf: false, smoothWheel: false }
+          : { autoRaf: false, lerp: 0.085, wheelMultiplier: 1 }
+      }
+    >
       {" "}
       {/*duration: 1.3  */}
       <PageIntro scrollToContact={scrollToContact}  />

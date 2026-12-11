@@ -134,6 +134,7 @@ import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { scrollDuration, scrollEasing } from "./lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -182,11 +183,8 @@ export default function FramerHoverLink({ items = [] }) {
                   if (item.href?.startsWith("#")) {
                     e.preventDefault();
                     lenis?.scrollTo(item.href, {
-                      duration: 1.2,
-                      easing: (t) =>
-                        t < 0.5
-                          ? 4 * t * t * t
-                          : 1 - Math.pow(-2 * t + 2, 3) / 2,
+                      duration: scrollDuration(),
+                      easing: scrollEasing,
                     });
                   }
                 }}
