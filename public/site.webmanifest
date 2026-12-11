@@ -1,0 +1,21 @@
+{
+  "name": "Innocent Joan — Business Operations Manager",
+  "short_name": "Innocent Joan",
+  "description": "Business operations manager and executive right hand. Executive support, product management and operations for founders.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#140018",
+  "theme_color": "#140018",
+  "icons": [
+    {
+      "src": "/android-chrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
